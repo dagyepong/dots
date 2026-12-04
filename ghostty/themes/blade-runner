@@ -1,0 +1,26 @@
+# Blade Runner for Ghostty
+# Generated from lua/blade-runner/palette.lua by scripts/build.lua — do not edit by hand.
+
+background = #141A28
+foreground = #E8EEF5
+cursor-color = #FF2870
+cursor-text = #141A28
+selection-background = #1858A8
+selection-foreground = #E8EEF5
+
+palette = 0=#3B4658
+palette = 1=#F2245C
+palette = 2=#34BA9A
+palette = 3=#F0B040
+palette = 4=#3878D0
+palette = 5=#FF2870
+palette = 6=#20C8D0
+palette = 7=#E8EEF5
+palette = 8=#606D80
+palette = 9=#FF6488
+palette = 10=#72E7CC
+palette = 11=#F8D080
+palette = 12=#80A8D0
+palette = 13=#FF88B4
+palette = 14=#8CE6F5
+palette = 15=#FFFFFF
