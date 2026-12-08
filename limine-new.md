@@ -187,60 +187,39 @@ cp "$LIMINE_EFI" /efi/EFI/Gentoo/limine.efi
 Create the hook. It explicitly runs Dracut for each added kernel and copies the resulting pair to the EFI partition. It intentionally does not delete the shared boot files when an old kernel is removed.
 
 ```bash
-mkdir -p /etc/kernel/install.d
-cat > /etc/kernel/install.d/99-limine.install <<'EOF'
+mkdir -p /etc/kernel/postinst.d
+cat > /etc/kernel/postinst.d/99-limine <<'EOF'
 #!/bin/bash
 set -euo pipefail
 
-command="${1:-}"
-version="${2:-}"
-boot_dir="${3:-}"
-kernel_image="${4:-}"
+version="${1:-}"
+kernel_image="${2:-}"
 efi_dir=/efi/EFI/Gentoo
+initrd_image="/boot/initramfs-${version}.img"
 
-case "$command" in
-    add)
-        [[ -n "$version" && -n "$kernel_image" && -f "$kernel_image" ]] || {
-            echo "Limine hook: missing kernel version or image: $kernel_image" >&2
-            exit 1
-        }
-        [[ -d "/lib/modules/$version" ]] || {
-            echo "Limine hook: modules for $version are missing" >&2
-            exit 1
-        }
-        mountpoint -q /efi || {
-            echo "Limine hook: /efi is not mounted" >&2
-            exit 1
-        }
+[[ -n "$version" && -n "$kernel_image" && -s "$kernel_image" ]] || {
+    echo "Limine hook: missing version or kernel image: $kernel_image" >&2
+    exit 1
+}
+[[ -s "$initrd_image" ]] || {
+    echo "Limine hook: initramfs not found: $initrd_image" >&2
+    exit 1
+}
+mountpoint -q /efi || {
+    echo "Limine hook: /efi is not mounted" >&2
+    exit 1
+}
 
-        mkdir -p "$efi_dir"
-        tmp_initrd="$efi_dir/initrd.new"
-        tmp_kernel="$efi_dir/vmlinuz.new"
-        rm -f "$tmp_initrd" "$tmp_kernel"
-
-        dracut --force --kver "$version" "$tmp_initrd"
-        [[ -s "$tmp_initrd" ]] || {
-            echo "Limine hook: Dracut did not produce an initramfs" >&2
-            exit 1
-        }
-
-        cp "$kernel_image" "$tmp_kernel"
-        mv -f "$tmp_kernel" "$efi_dir/vmlinuz"
-        mv -f "$tmp_initrd" "$efi_dir/initrd"
-        echo "Limine files updated for kernel $version"
-        ;;
-
-    remove)
-        echo "Keeping shared Limine kernel files in place."
-        ;;
-
-    *)
-        echo "Limine hook: ignoring command '$command'"
-        ;;
-esac
+mkdir -p "$efi_dir"
+cp "$kernel_image" "$efi_dir/vmlinuz.new"
+cp "$initrd_image" "$efi_dir/initrd.new"
+mv -f "$efi_dir/vmlinuz.new" "$efi_dir/vmlinuz"
+mv -f "$efi_dir/initrd.new" "$efi_dir/initrd"
+sync
+echo "Limine files updated for kernel $version"
 EOF
+chmod 0755 /etc/kernel/postinst.d/99-limine
 
-chmod 0755 /etc/kernel/install.d/99-limine.install
 ```
 
 
