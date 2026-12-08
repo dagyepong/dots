@@ -125,7 +125,7 @@ Enable automatic initramfs generation for distribution kernels:
 ```bash
 mkdir -p /etc/portage/package.use
 cat > /etc/portage/package.use/installkernel <<'EOF'
-sys-kernel/installkernel dracut -uki -systemd
+sys-kernel/installkernel dracut -uki 
 EOF
 
 emerge --ask --changed-use sys-kernel/installkernel sys-kernel/dracut
