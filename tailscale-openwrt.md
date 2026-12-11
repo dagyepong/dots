@@ -4,14 +4,14 @@ apk add curl
 
 apk add tailscale
 ```
-Next, register openwrt router from tailscale dashboard as new server and run only without the `curl -fsSL ***`, since we already have tailscale setup. Use only the command as shwon below in openwrt router ssh:
+Next, register openwrt router from tailscale dashboard as new server and run the install script command without the `curl -fsSL ***`, since we already have tailscale setup. Use only the command as shwon below in openwrt router ssh:
 
 ```bash
 tailscale up --auth-key=tskey-auth-************
 ```
 
 
-Finally, copy and paste the firwall rules in the ssh terminal.
+Finally, copy and paste the firewall rules in the ssh terminal.
 
 
 ⌨️ ONE-SHOT FIREWALL COMMANDS:
