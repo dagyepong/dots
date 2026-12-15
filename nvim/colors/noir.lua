@@ -5,20 +5,38 @@
 -- ~/.config/nvim/colors/ and :colorscheme noir.
 
 local p = {
-  bg = "#171717", bg1 = "#222222", bg2 = "#2A2A2A",
-  fg = "#CCD0CF", muted = "#A6ADA6", dim = "#686C69",
-  accent = "#F25623", success = "#88A57D", warning = "#F56E0F", error = "#F25623",
-  kw = "#F25623", fn = "#AEAB94", str = "#88A57D", num = "#F56E0F", typ = "#959C95",
-  op = "#7D837D", cmt = "#686C69", spec = "#F0913A", link = "#959C95",
+  bg = "#171717",
+  bg1 = "#222222",
+  bg2 = "#2A2A2A",
+  fg = "#CCD0CF",
+  muted = "#A6ADA6",
+  dim = "#686C69",
+  accent = "#F25623",
+  success = "#88A57D",
+  warning = "#F56E0F",
+  error = "#F25623",
+  kw = "#F25623",
+  fn = "#AEAB94",
+  str = "#88A57D",
+  num = "#F56E0F",
+  typ = "#959C95",
+  op = "#7D837D",
+  cmt = "#686C69",
+  spec = "#F0913A",
+  link = "#959C95",
 }
 
 vim.cmd.highlight("clear")
-if vim.fn.exists("syntax_on") == 1 then vim.cmd.syntax("reset") end
+if vim.fn.exists("syntax_on") == 1 then
+  vim.cmd.syntax("reset")
+end
 vim.o.termguicolors = true
 vim.o.background = "dark"
 vim.g.colors_name = "noir"
 
-local hi = function(group, spec) vim.api.nvim_set_hl(0, group, spec) end
+local hi = function(group, spec)
+  vim.api.nvim_set_hl(0, group, spec)
+end
 
 -- editor chrome
 hi("Normal", { fg = p.fg, bg = p.bg })
