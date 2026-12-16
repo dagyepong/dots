@@ -1,8 +1,16 @@
 -- Configs for mini.nvim
 return {
+  {
+    "echasnovski/mini.indentscope",
+    opts = {
+      symbol = "▏",
+      options = {
+        try_as_border = true,
+      },
+    },
+  },
 
-  -- Update mini.surround mappings to use gs instead of gz
-  -- Using gs conflicts with leap.
+  -- Uncomment this if you also want mini.surround with gs mappings.
   -- {
   --   "echasnovski/mini.surround",
   --   opts = {
