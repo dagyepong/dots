@@ -17,3 +17,11 @@ Install the Package:
 cd /tmp
 apk add --allow-untrusted luci-theme-pixel.apk
 ```
+
+In case of openwrt attended sysupgrade failure due to luci-theme package:
+
+Delete the luci-theme and upgrade, then reinstall the theme with the above commands:
+
+```bash
+apk del luci-theme-pixel
+```
