@@ -137,3 +137,28 @@ You can now add /mnt/from-jellyfin as a Samba share in the Fileserver LXC if you
 After a reboot: the manual CIFS mount on node won’t necessarily return automatically. Set it up as a persistent host mount only after confirming the manual setup works, and verify the mount is active before starting the Fileserver LXC. Don’t share the Samba password in chat.
 
 Note: You have to add mountpoint in jellyfin  with /mnt/stuff before doing everything above
+
+Tailscale in Proxmox Lxc
+
+the LXC doesn’t have access to /dev/net/tun, which Tailscale needs for its normal network interface. Add the device from the Proxmox host, not from inside the container.
+
+On the Proxmox host, replace <CTID> with your container’s numeric ID:
+
+```bash
+
+pct set <CTID> --dev0 /dev/net/tun
+```
+
+Then restart the container. In the Proxmox UI, you can do the same under the container’s Resources → Add → Device Passthrough, with /dev/net/tun as the device path. 
+tailscale.com
+
+Back inside the LXC, verify the device is present and restart Tailscale:
+
+```bash
+
+ls -l /dev/net/tun
+systemctl reset-failed tailscaled
+systemctl restart tailscaled
+systemctl status tailscaled --no-pager
+tailscale up
+```
